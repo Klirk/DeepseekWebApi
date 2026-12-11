@@ -1,0 +1,78 @@
+[project]
+name = "deepseekwebapi"
+version = "1.0.0"
+description = "OpenAI-compatible API server for chat.deepseek.com, with a CLI and a desktop GUI"
+readme = "README.md"
+authors = [
+    { name = "klirk" }
+]
+requires-python = ">=3.15"
+dependencies = [
+    "fastapi>=0.167.0",
+    "httpx>=0.29.0",
+    "pydantic>=2.14.4",
+    "uvicorn>=0.56.0",
+]
+
+[project.scripts]
+deepseekwebapi = "deepseekwebapi.cli:main"
+deepseekwebapi-gui = "deepseekwebapi.gui:run_gui"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
+]
+
+[tool.ruff]
+target-version = "py315"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "W",
+    "I",
+    "UP",
+    "B",
+    "SIM",
+    "ASYNC",
+    "S",
+    "A",
+    "C4",
+    "PT",
+    "RUF",
+]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.ty.environment]
+python-version = "3.15"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+
+[tool.coverage.report]
+show_missing = true
